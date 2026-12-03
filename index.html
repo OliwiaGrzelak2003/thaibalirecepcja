@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Bali Spa Poznań – Podręcznik Pracownika i Grafik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spa: {
+              cream: '#FAF6F0',
+              sand: '#F3ECE1',
+              latte: '#E6D9C6',
+              gold: '#B8895A',
+              goldDark: '#9A6F44',
+              espresso: '#3B2820',
+              cocoa: '#5A3E32',
+              muted: '#7D665B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(59, 40, 32, 0.08)',
+            'card': '0 4px 20px -4px rgba(59, 40, 32, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #3B2820;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-active {
+      background-color: #3B2820;
+      color: #FAF6F0;
+      box-shadow: 0 6px 16px -4px rgba(59, 40, 32, 0.25);
+    }
+    .tab-inactive {
+      background-color: #F3ECE1;
+      color: #5A3E32;
+    }
+    .tab-inactive:hover {
+      background-color: #E6D9C6;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #B8895A;
+      box-shadow: 0 0 0 3px rgba(184, 137, 90, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-spa-gold/25 selection:text-spa-espresso">
+
+  <!-- Toast powiadomień (zamiast alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Górny nagłówek marki -->
+  <header class="bg-spa-espresso text-spa-cream border-b border-spa-gold/20 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <!-- Subtelny emblemat SVG kwiatu lotosu -->
+          <div class="w-11 h-11 rounded-2xl bg-spa-gold/20 border border-spa-gold/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-spa-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3C9.5 7 9.5 11.5 12 15C14.5 11.5 14.5 7 12 3Z"/>
+              <path d="M12 15C8.5 13 5.5 10.5 4.5 7C3.5 11 5.5 15.5 10.5 17.5"/>
+              <path d="M12 15C15.5 13 18.5 10.5 19.5 7C20.5 11 18.5 15.5 13.5 17.5"/>
+              <path d="M3 16.5C6.5 19 10 20 12 20C14 20 17.5 19 21 16.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-2xl sm:text-3xl font-semibold tracking-wide text-spa-cream">Thai Bali Spa</span>
+              <span class="text-xs uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-spa-gold/25 text-spa-latte border border-spa-gold/30">Poznań</span>
+            </div>
+            <p class="text-xs text-spa-latte/80 mt-0.5">ul. Stanisława Barańczaka 7 lok. U2 · Portal Recepcji i Grafik</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Globalna wyszukiwarka wiedzy -->
+      <div class="relative w-full md:w-80 lg:w-96">
+        <input
+          id="global-search"
+          type="text"
+          placeholder="Szukaj masażu, kosmetyku, procedury..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-spa-cocoa/70 border border-spa-gold/30 text-sm text-spa-cream placeholder-spa-latte/60 transition"
+        />
+        <svg class="w-4 h-4 text-spa-gold absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <button id="clear-search" onclick="clearGlobalSearch()" class="hidden absolute right-3 top-2.5 text-spa-latte/70 hover:text-spa-cream text-xs font-semibold px-1.5 py-0.5 rounded-lg bg-spa-espresso/60">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Nawigacja zakładek -->
+    <nav class="bg-spa-cream/95 backdrop-blur border-t border-spa-latte px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto no-scrollbar">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+        <button onclick="switchTab('start')" id="nav-start" class="tab-active px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>✦</span> Start i Szybka Ściąga
+        </button>
+        <button onclick="switchTab('grafik')" id="nav-grafik" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>🗓️</span> Grafik Pracy
+        </button>
+        <button onclick="switchTab('masaze')" id="nav-masaze" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>🪷</span> Oferta Masaży
+        </button>
+        <button onclick="switchTab('kosmetyki')" id="nav-kosmetyki" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>✨</span> Kosmetyki
+        </button>
+        <button onclick="switchTab('promocje')" id="nav-promocje" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>🏷️</span> Promocje i Kalkulator
+        </button>
+        <button onclick="switchTab('procedury')" id="nav-procedury" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>📋</span> Vouchery, Kasa i FAQ
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Wyniki wyszukiwania globalnego (pojawiają się po wpisaniu frazy) -->
+  <div id="search-results-panel" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="bg-white rounded-3xl border border-spa-latte p-5 sm:p-6 shadow-soft">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-semibold text-spa-espresso">Wyniki wyszukiwania: <span id="search-query-label" class="text-spa-gold italic"></span></h2>
+        <button onclick="clearGlobalSearch()" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition">Zamknij wyniki</button>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Główna zawartość aplikacji -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== ZAKŁADKA 1: START ==================== -->
+    <section id="tab-start" class="space-y-6">
+      <!-- Baner powitalny -->
+      <div class="bg-gradient-to-br from-spa-espresso via-spa-cocoa to-[#4A3227] text-spa-cream rounded-3xl p-6 sm:p-8 shadow-soft relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-spa-gold/25 text-spa-latte border border-spa-gold/30 mb-3">
+            Kompendium Recepcji · Poznań
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-spa-cream">
+            Witaj w bazie wiedzy Thai Bali Spa
+          </h1>
+          <p class="text-spa-latte/90 text-sm sm:text-base mt-3 leading-relaxed">
+            Wszystkie opisy masaży ze strony salonu, składy i ceny kosmetyków <em>Orientalne Piękno</em>, zasady rozliczania voucherów, raporty kasowe oraz automatyczny grafik zmian w jednym miejscu.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <button onclick="switchTab('grafik')" class="px-5 py-2.5 rounded-2xl bg-spa-gold hover:bg-spa-goldDark text-white text-sm font-semibold transition shadow-sm">
+              Otwórz Grafik Pracy →
+            </button>
+            <button onclick="switchTab('promocje')" class="px-5 py-2.5 rounded-2xl bg-spa-cream/15 hover:bg-spa-cream/25 text-spa-cream border border-spa-cream/20 text-sm font-medium transition">
+              Kalkulator Dopłat Vouchera
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kafelki najważniejszych zasad dnia -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card">
+          <div class="text-xs font-semibold uppercase tracking-wider text-spa-gold mb-1">Godziny pracy salonu</div>
+          <div class="text-2xl font-display font-bold text-spa-espresso">11:00 – 22:00</div>
+          <p class="text-xs text-spa-muted mt-1.5">ul. Stanisława Barańczaka 7 lok. U2, 60-537 Poznań</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card">
+          <div class="text-xs font-semibold uppercase tracking-wider text-spa-gold mb-1">Happy Hours (Codziennie)</div>
+          <div class="text-2xl font-display font-bold text-spa-espresso">11:00 – 15:00</div>
+          <p class="text-xs text-spa-muted mt-1.5">1 os: 139 / 159 zł · 2 os: 239 / 259 zł (bez Kobido, zmiana ręczna w Booksy)</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card">
+          <div class="text-xs font-semibold uppercase tracking-wider text-spa-gold mb-1">Promocja –50%</div>
+          <div class="text-2xl font-display font-bold text-spa-espresso">Wtorki i Piątki</div>
+          <p class="text-xs text-spa-muted mt-1.5">Dotyczy wyłącznie masaży wykonywanych na miejscu (nie dotyczy zakupu voucherów).</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card">
+          <div class="text-xs font-semibold uppercase tracking-wider text-spa-gold mb-1">Złota Zasada Recepcji</div>
+          <div class="text-2xl font-display font-bold text-spa-espresso">Płatność Przed</div>
+          <p class="text-xs text-spa-muted mt-1.5">Każdego klienta rozliczamy przed masażem. Masaż dla dwojga umawiamy tylko telefonicznie.</p>
+        </div>
+      </div>
+
+      <!-- Szybkie skróty i notatnik zmiany -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-spa-latte shadow-card space-y-4">
+          <h2 class="text-2xl font-semibold text-spa-espresso">Najczęstsze sytuacje na recepcji</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button onclick="switchTab('masaze')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
+              <div class="font-semibold text-spa-espresso text-sm">🪷 Jaki masaż polecić klientowi?</div>
+              <p class="text-xs text-spa-muted mt-1">Porównanie 9 masaży: relaksacyjne, intensywne, rozgrzewające, Kobido i dla dwojga.</p>
+            </button>
+            <button onclick="switchTab('kosmetyki')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
+              <div class="font-semibold text-spa-espresso text-sm">✨ Co polecić po zabiegu?</div>
+              <p class="text-xs text-spa-muted mt-1">Kosmetyki Orientalne Piękno (45–69 zł) ze składnikami i dopasowaniem do masażu.</p>
+            </button>
+            <button onclick="switchTab('procedury')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
+              <div class="font-semibold text-spa-espresso text-sm">🎟️ Rozdzielenie vouchera dla 2 osób</div>
+              <p class="text-xs text-spa-muted mt-1">Instrukcja krok po kroku + zasada niewypalania starego vouchera.</p>
+            </button>
+            <button onclick="switchTab('procedury')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
+              <div class="font-semibold text-spa-espresso text-sm">🧾 Raport okresowy 15. i 31. dnia</div>
+              <p class="text-xs text-spa-muted mt-1">Ścieżka na kasie fiskalnej oraz podział na 4 białe koperty na koniec miesiąca.</p>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-spa-latte/60 flex flex-wrap items-center justify-between gap-2 text-xs text-spa-muted">
+            <div>
+              <strong class="text-spa-espresso">Ważne maile:</strong>
+              Kama (vouchery): <span class="font-mono text-spa-cocoa">pomoctbs@gmail.com</span> ·
+              Salon: <span class="font-mono text-spa-cocoa">poznan.tbs@gmail.com</span>
+            </div>
+            <a href="https://thaibalispa.pl/salony/poznan/" target="_blank" rel="noopener noreferrer" class="text-spa-goldDark font-semibold hover:underline">
+              Strona salonu Poznań ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Podręczny notatnik recepcji zapisywany automatycznie -->
+        <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-2xl font-semibold text-spa-espresso">Notatki Recepcji</h2>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-spa-sand text-spa-muted">Zapis automatyczny</span>
+          </div>
+          <p class="text-xs text-spa-muted mb-3">Miejsce na szybkie zapiski ze zmiany (np. numery voucherów do przekazania Kamie).</p>
+          <textarea
+            id="reception-notes"
+            rows="6"
+            placeholder="Wpisz notatkę ze zmiany..."
+            class="w-full flex-1 rounded-2xl bg-spa-cream border border-spa-latte p-3.5 text-sm text-spa-espresso resize-none"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ZAKŁADKA 2: GRAFIK PRACY ==================== -->
+    <section id="tab-grafik" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-spa-latte shadow-card">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-spa-latte">
+          <div>
+            <h2 class="text-3xl font-semibold text-spa-espresso">Grafik Pracy – Thai Bali Spa Poznań</h2>
+            <p class="text-xs sm:text-sm text-spa-muted mt-1">
+              Wybierz rok i miesiąc — dni tygodnia dopasowują się automatycznie. Godziny możesz wpisywać jako <code class="bg-spa-sand px-1.5 py-0.5 rounded">11</code>, <code class="bg-spa-sand px-1.5 py-0.5 rounded">11:00</code> lub <code class="bg-spa-sand px-1.5 py-0.5 rounded">11.30</code>.
+            </p>
+          </div>
+
+          <!-- Wybór Roku i Miesiąca + Akcje -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2 bg-spa-sand px-3 py-2 rounded-2xl border border-spa-latte">
+              <label for="schedule-year" class="text-xs font-semibold text-spa-cocoa">Rok:</label>
+              <input
+                id="schedule-year"
+                type="number"
+                min="2024"
+                max="2040"
+                class="w-20 bg-white border border-spa-latte rounded-xl px-2.5 py-1 text-sm font-semibold text-spa-espresso text-center"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 bg-spa-sand px-3 py-2 rounded-2xl border border-spa-latte">
+              <label for="schedule-month" class="text-xs font-semibold text-spa-cocoa">Miesiąc:</label>
+              <select
+                id="schedule-month"
+                class="bg-white border border-spa-latte rounded-xl px-3 py-1 text-sm font-semibold text-spa-espresso"
+              >
+                <option value="0">Styczeń</option>
+                <option value="1">Luty</option>
+                <option value="2">Marzec</option>
+                <option value="3">Kwiecień</option>
+                <option value="4">Maj</option>
+                <option value="5">Czerwiec</option>
+                <option value="6">Lipiec</option>
+                <option value="7">Sierpień</option>
+                <option value="8">Wrzesień</option>
+                <option value="9">Październik</option>
+                <option value="10">Listopad</option>
+                <option value="11">Grudzień</option>
+              </select>
+            </div>
+
+            <button onclick="copyScheduleSummary()" class="px-4 py-2.5 rounded-2xl bg-spa-espresso hover:bg-spa-cocoa text-spa-cream text-xs sm:text-sm font-medium transition">
+              📋 Kopiuj podsumowanie
+            </button>
+            <button onclick="exportScheduleCSV()" class="px-4 py-2.5 rounded-2xl bg-spa-gold hover:bg-spa-goldDark text-white text-xs sm:text-sm font-medium transition">
+              ⬇️ Pobierz do Excela (.csv)
+            </button>
+          </div>
+        </div>
+
+        <!-- Podsumowanie miesięczne na górze -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+          <div class="rounded-2xl bg-spa-cream border border-spa-latte p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-spa-muted font-medium">Oliwia Grzelak – Suma miesiąca</div>
+              <div id="top-sum-og" class="text-2xl font-display font-bold text-spa-espresso mt-0.5">0,00 h</div>
+            </div>
+            <span class="w-10 h-10 rounded-2xl bg-spa-gold/15 text-spa-goldDark flex items-center justify-center font-semibold text-sm">OG</span>
+          </div>
+
+          <div class="rounded-2xl bg-spa-cream border border-spa-latte p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-spa-muted font-medium">Oliwia Wojtczak – Suma miesiąca</div>
+              <div id="top-sum-ow" class="text-2xl font-display font-bold text-spa-espresso mt-0.5">0,00 h</div>
+            </div>
+            <span class="w-10 h-10 rounded-2xl bg-spa-gold/15 text-spa-goldDark flex items-center justify-center font-semibold text-sm">OW</span>
+          </div>
+
+          <div class="rounded-2xl bg-spa-espresso text-spa-cream p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-spa-latte font-medium">Łącznie godziny w salonie</div>
+              <div id="top-sum-total" class="text-2xl font-display font-bold text-spa-gold mt-0.5">0,00 h</div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-xl bg-spa-cocoa text-spa-latte">Miesiąc</span>
+          </div>
+        </div>
+
+        <!-- Tabela grafiku -->
+        <div class="overflow-x-auto rounded-2xl border border-spa-latte">
+          <table class="w-full text-sm border-collapse min-w-[760px]">
+            <thead>
+              <!-- Górny wiersz nagłówka z imionami nad kolumnami Od/Do -->
+              <tr class="bg-spa-espresso text-spa-cream">
+                <th rowspan="2" class="py-3 px-3 text-center font-semibold border-r border-spa-cocoa w-14">Dzień</th>
+                <th rowspan="2" class="py-3 px-3 text-left font-semibold border-r border-spa-cocoa w-36">Dzień tygodnia</th>
+                <th colspan="3" class="py-2.5 px-3 text-center font-display text-lg tracking-wide border-r border-spa-cocoa bg-[#493228]">
+                  Oliwia Grzelak
+                </th>
+                <th colspan="3" class="py-2.5 px-3 text-center font-display text-lg tracking-wide border-r border-spa-cocoa bg-[#3B2820]">
+                  Oliwia Wojtczak
+                </th>
+                <th rowspan="2" class="py-3 px-3 text-center font-semibold w-28">Suma dnia</th>
+              </tr>
+              <!-- Dolny wiersz nagłówka: Od | Do | Godziny -->
+              <tr class="bg-spa-cocoa text-spa-latte text-xs uppercase tracking-wider">
+                <th class="py-2 px-2 text-center border-r border-spa-espresso/40 w-24">Od</th>
+                <th class="py-2 px-2 text-center border-r border-spa-espresso/40 w-24">Do</th>
+                <th class="py-2 px-2 text-center border-r border-spa-espresso w-24">Godziny</th>
+                <th class="py-2 px-2 text-center border-r border-spa-espresso/40 w-24">Od</th>
+                <th class="py-2 px-2 text-center border-r border-spa-espresso/40 w-24">Do</th>
+                <th class="py-2 px-2 text-center border-r border-spa-espresso w-24">Godziny</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody" class="divide-y divide-spa-latte/70">
+              <!-- Wiersze generowane dynamicznie przez JS -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-spa-sand font-bold text-spa-espresso border-t-2 border-spa-gold">
+                <td colspan="4" class="py-3.5 px-4 text-right uppercase text-xs tracking-wider text-spa-cocoa">
+                  Suma Oliwia Grzelak:
+                </td>
+                <td id="foot-sum-og" class="py-3.5 px-2 text-center text-base text-spa-espresso border-r border-spa-latte">
+                  0,00 h
+                </td>
+                <td colspan="2" class="py-3.5 px-3 text-right uppercase text-xs tracking-wider text-spa-cocoa">
+                  Suma Oliwia W.:
+                </td>
+                <td id="foot-sum-ow" class="py-3.5 px-2 text-center text-base text-spa-espresso border-r border-spa-latte">
+                  0,00 h
+                </td>
+                <td id="foot-sum-total" class="py-3.5 px-2 text-center text-base bg-spa-espresso text-spa-gold">
+                  0,00 h
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-spa-muted">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-100 border border-amber-300 inline-block"></span> Wtorek / Piątek (Promocja –50%)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-spa-sand border border-spa-latte inline-block"></span> Weekend (Sobota / Niedziela)</span>
+          </div>
+          <button onclick="clearCurrentMonthSchedule()" class="text-rose-700 hover:underline font-medium">
+            Wyczyść godziny z tego miesiąca
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ZAKŁADKA 3: MASAŻE ==================== -->
+    <section id="tab-masaze" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Oferta Thai Bali Spa Poznań</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-spa-espresso mt-1">Katalog Masaży i Wskazówki dla Recepcji</h2>
+          <p class="text-sm text-spa-muted mt-1">Kliknij kategorię, aby szybko dobrać zabieg do potrzeb klienta.</p>
+        </div>
+
+        <!-- Filtry kategorii masaży -->
+        <div class="flex flex-wrap gap-2" id="massage-filters">
+          <button onclick="filterMassages('all')" data-filter="all" class="massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-espresso text-spa-cream transition">Wszystkie (9)</button>
+          <button onclick="filterMassages('relaks')" data-filter="relaks" class="massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition">Relaksacyjne</button>
+          <button onclick="filterMassages('intensywny')" data-filter="intensywny" class="massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition">Intensywne i Modelujące</button>
+          <button onclick="filterMassages('rozgrzewajacy')" data-filter="rozgrzewajacy" class="massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition">Rozgrzewające</button>
+          <button onclick="filterMassages('specjalny')" data-filter="specjalny" class="massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition">Twarz / Dla Dwojga</button>
+        </div>
+      </div>
+
+      <div id="massages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Karty masaży renderowane przez JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ZAKŁADKA 4: KOSMETYKI ==================== -->
+    <section id="tab-kosmetyki" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-spa-sand to-spa-cream rounded-3xl p-6 border border-spa-latte flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Linia własna salonu</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-spa-espresso mt-1">Kosmetyki „Orientalne Piękno”</h2>
+          <p class="text-sm text-spa-muted mt-1 max-w-2xl">
+            Naturalne receptury oparte na prebiotyku BIOLIN/P, maśle Shea i egzotycznych olejach. Świetne do polecenia klientom przy wyjściu po masażu lub jako dodatek do vouchera prezentowego.
+          </p>
+        </div>
+        <div class="bg-white px-4 py-3 rounded-2xl border border-spa-latte text-xs text-spa-cocoa shrink-0">
+          <div class="font-semibold text-spa-espresso">Wskazówka sprzedażowa:</div>
+          Po masażu <strong>Kobido</strong> polecaj <em>Krem arganowy</em> (69 zł),<br>a po <strong>masażu balijskim</strong> — <em>Jogurt do ciała</em> (49 zł).
+        </div>
+      </div>
+
+      <div id="cosmetics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Karty kosmetyków renderowane przez JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ZAKŁADKA 5: PROMOCJE I KALKULATOR ==================== -->
+    <section id="tab-promocje" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Happy Hours i Promocje stałe -->
+        <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card space-y-5">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Cennik promocyjny</span>
+            <h2 class="text-3xl font-semibold text-spa-espresso mt-1">Happy Hours oraz Wtorki i Piątki</h2>
+          </div>
+
+          <div class="rounded-2xl bg-spa-cream border border-spa-latte p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-spa-espresso">⏰ Happy Hours (11:00 – 15:00)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-medium">Bez Kobido</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <div class="bg-white p-3 rounded-xl border border-spa-latte/70">
+                <div class="text-xs text-spa-muted">1 osoba · 60 min</div>
+                <div class="text-lg font-bold text-spa-espresso">139 zł</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-spa-latte/70">
+                <div class="text-xs text-spa-muted">1 osoba · 90 min</div>
+                <div class="text-lg font-bold text-spa-espresso">159 zł</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-spa-latte/70">
+                <div class="text-xs text-spa-muted">2 osoby · 60 min</div>
+                <div class="text-lg font-bold text-spa-espresso">239 zł <span class="text-xs font-normal text-spa-muted">łącznie</span></div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-spa-latte/70">
+                <div class="text-xs text-spa-muted">2 osoby · 90 min</div>
+                <div class="text-lg font-bold text-spa-espresso">259 zł <span class="text-xs font-normal text-spa-muted">łącznie</span></div>
+              </div>
+            </div>
+            <p class="text-xs text-spa-muted">
+              Na stronie nie ma osobnego kodu na Happy Hours — klient rezerwuje zwykły masaż w godz. 11:00–15:00, a recepcja zmienia cenę ręcznie na dotykaczce w Booksy.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4">
+              <div class="font-semibold text-spa-espresso text-sm">🏷️ Wtorki i Piątki –50%</div>
+              <p class="text-xs text-spa-cocoa mt-1.5 leading-relaxed">
+                50% zniżki na wszystkie masaże wykonywane w salonie w te dni. <strong>Nie obowiązuje</strong> przy zakupie voucherów.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-spa-sand/70 border border-spa-latte p-4">
+              <div class="font-semibold text-spa-espresso text-sm">📍 Dopłata za inną lokalizację</div>
+              <p class="text-xs text-spa-cocoa mt-1.5 leading-relaxed">
+                Realizacja vouchera z innego miasta:<br>
+                • <strong>1 osoba:</strong> +40 zł<br>
+                • <strong>2 osoby:</strong> +70 zł
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 kategorie voucherów -->
+          <div class="rounded-2xl bg-spa-cream border border-spa-latte p-4">
+            <div class="font-semibold text-spa-espresso text-sm mb-2">🎟️ Zasada zamiany masaży w 3 kategoriach voucherów</div>
+            <p class="text-xs text-spa-muted mb-2.5">Klient może wybrać masaż ze swojej kategorii lub <strong>niższej</strong> (od najdroższej w dół):</p>
+            <ol class="space-y-1.5 text-xs text-spa-espresso">
+              <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-spa-espresso text-spa-cream flex items-center justify-center font-bold text-[11px]">1</span> <strong>Najwyższa:</strong> Masaż tajski / Masaż pleców, ramion i głowy</li>
+              <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-spa-cocoa text-spa-cream flex items-center justify-center font-bold text-[11px]">2</span> <strong>Środkowa:</strong> Masaż balijski</li>
+              <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-spa-gold text-white flex items-center justify-center font-bold text-[11px]">3</span> <strong>Podstawowa:</strong> Masaż gorącymi kamieniami / Masaż świecą zapachową</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Interaktywny Kalkulator Rozdzielania Vouchera dla Dwojga -->
+        <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Narzędzie recepcji</span>
+              <h2 class="text-3xl font-semibold text-spa-espresso mt-1">Kalkulator Rozdzielenia Vouchera (2 os.)</h2>
+              <p class="text-xs text-spa-muted mt-1">
+                Wpisz kwotę zapłaconą za pierwotny voucher dla 2 osób oraz aktualne ceny dwóch pojedynczych masaży (przeliczone wg promocji z dnia zakupu starego vouchera).
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-spa-cocoa mb-1">1. Kwota zapłacona za stary voucher dla dwojga (zł):</label>
+                <input id="calc-old-voucher" type="number" min="0" step="1" placeholder="np. 299" oninput="calculateVoucherSplit()" class="w-full rounded-2xl bg-spa-cream border border-spa-latte px-4 py-2.5 text-base font-semibold text-spa-espresso" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-spa-cocoa mb-1">2. Cena 1. nowego vouchera (zł):</label>
+                  <input id="calc-new-1" type="number" min="0" step="1" placeholder="np. 179" oninput="calculateVoucherSplit()" class="w-full rounded-2xl bg-spa-cream border border-spa-latte px-4 py-2.5 text-base font-semibold text-spa-espresso" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-spa-cocoa mb-1">3. Cena 2. nowego vouchera (zł):</label>
+                  <input id="calc-new-2" type="number" min="0" step="1" placeholder="np. 179" oninput="calculateVoucherSplit()" class="w-full rounded-2xl bg-spa-cream border border-spa-latte px-4 py-2.5 text-base font-semibold text-spa-espresso" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Wynik kalkulatora -->
+            <div class="rounded-2xl bg-spa-espresso text-spa-cream p-5 space-y-2">
+              <div class="flex items-center justify-between text-xs text-spa-latte">
+                <span>Suma dwóch nowych voucherów:</span>
+                <span id="calc-new-sum" class="font-semibold text-spa-cream">0 zł</span>
+              </div>
+              <div class="border-t border-spa-cocoa pt-2.5 flex items-center justify-between">
+                <span class="text-sm font-medium">Dopłata klienta do wbicia na kasie:</span>
+                <span id="calc-diff" class="text-3xl font-display font-bold text-spa-gold">0 zł</span>
+              </div>
+              <p id="calc-note" class="text-xs text-spa-latte/80 pt-1">
+                Wpisz kwoty powyżej, aby obliczyć różnicę.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-900 space-y-1">
+            <div class="font-bold">⚠️ Ważne przy rozdzielaniu vouchera:</div>
+            <p>1. <strong>NIE spalamy</strong> starego vouchera na dotykaczce — stary numer wysyła się do Kamy (<span class="font-mono">pomoctbs@gmail.com</span>), która go dezaktywuje.</p>
+            <p>2. Jeśli zmiana jest na <strong>masaż ciążowy</strong>, przysługuje maksymalnie wariant <strong>60 min</strong> + ewentualna dopłata weekendowa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ZAKŁADKA 6: PROCEDURY, KASA, FAQ ==================== -->
+    <section id="tab-procedury" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Kasa fiskalna i koperty -->
+        <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card space-y-5">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Rozliczenia i Dokumenty</span>
+            <h2 class="text-3xl font-semibold text-spa-espresso mt-1">Kasa Fiskalna i 4 Koperty</h2>
+          </div>
+
+          <div class="rounded-2xl bg-spa-cream border border-spa-latte p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-semibold text-spa-espresso">🧾 Raport okresowy (15. i 31. dzień miesiąca)</h3>
+            </div>
+            <p class="text-xs text-spa-muted">Drukujemy dokładnie 2 razy w miesiącu: w połowie (15.) oraz na koniec miesiąca (30./31.):</p>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono bg-white p-3 rounded-xl border border-spa-latte text-spa-espresso">
+              <span class="px-2 py-1 rounded bg-spa-sand">2× strzałka w prawo</span> →
+              <span class="px-2 py-1 rounded bg-spa-sand">FISKALNE</span> →
+              <span class="px-2 py-1 rounded bg-spa-sand">OKRESOWY</span> →
+              <span class="px-2 py-1 rounded bg-spa-sand">WEDŁUG DAT</span> →
+              <span class="px-2 py-1 rounded bg-spa-espresso text-spa-cream">PODSUMOWANIE</span>
+            </div>
+            <p class="text-xs text-spa-cocoa">Wpisz datę początkową i końcową okresu, zatwierdź przyciskiem <strong>OK</strong>, a wydruk przekaż do księgowości.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-xl font-semibold text-spa-espresso">✉️ Podział na 4 małe białe koperty</h3>
+            <p class="text-xs text-spa-muted">Na koniec miesiąca wszystkie 4 koperty wkładamy do dużej koperty razem z zeszytem:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-spa-sand/60 border border-spa-latte">
+                <span class="font-bold text-spa-espresso">Koperta 1: Wybieranie</span>
+                <p class="text-spa-muted mt-0.5">Wszystkie wypłaty / wybieranie z kasy + odnotowanie w zeszycie.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-spa-sand/60 border border-spa-latte">
+                <span class="font-bold text-spa-espresso">Koperta 2: Paragony z NIP-em</span>
+                <p class="text-spa-muted mt-0.5">Kopie paragonów z numerem NIP klienta (do 450 zł jako faktura uproszczona).</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-spa-sand/60 border border-spa-latte">
+                <span class="font-bold text-spa-espresso">Koperta 3: Kopia faktury</span>
+                <p class="text-spa-muted mt-0.5">Wszystkie wystawione faktury z podpiętymi paragonami.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-spa-sand/60 border border-spa-latte">
+                <span class="font-bold text-spa-espresso">Koperta 4: Anulowane paragony</span>
+                <p class="text-spa-muted mt-0.5">Błędnie nabite i anulowane paragony wraz z opisem powodu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vouchery problemowe i zwroty -->
+        <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card space-y-4">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Obsługa Vouchera</span>
+            <h2 class="text-3xl font-semibold text-spa-espresso mt-1">Vouchery Problemowe, Zwroty i Zasady</h2>
+          </div>
+
+          <div class="space-y-3 text-xs text-spa-cocoa">
+            <div class="p-4 rounded-2xl bg-spa-cream border border-spa-latte">
+              <div class="font-bold text-spa-espresso text-sm mb-1">🚫 Voucher nieaktywny / błędny numer / sama faktura</div>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Przed 17:00:</strong> Dzwonimy bezpośrednio do Kamili, aby wyjaśnić status lub pobrać właściwy kod.</li>
+                <li><strong>Po 17:00:</strong> Robimy zdjęcie vouchera/faktury, wysyłamy Kamie z opisem sytuacji, klient płaci na miejscu za wizytę (później dostaje zwrot po weryfikacji).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-spa-cream border border-spa-latte">
+              <div class="font-bold text-spa-espresso text-sm mb-1">⏳ Ważność, przedłużenia i zwroty</div>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Przeterminowany voucher:</strong> Nie przedłużamy ważności voucherów po terminie.</li>
+                <li><strong>Zwrot stacjonarny:</strong> Brak możliwości zwrotu (0 dni) dla voucherów kupionych w salonie.</li>
+                <li><strong>Zwrot online:</strong> Klient ma 14 dni od zakupu na stronie internetowej.</li>
+                <li><strong>Kradzież / zagubienie:</strong> Brak możliwości wydania duplikatu.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-spa-sand/80 border border-spa-latte">
+              <div class="font-bold text-spa-espresso text-sm mb-1">🧘‍♀️ Przygotowanie klienta do wizyty (FAQ dla dzwoniących)</div>
+              <p class="leading-relaxed">
+                • Przyjść <strong>10–15 min</strong> przed zabiegiem · Wziąć prysznic przed wizytą (zmyć balsamy/olejki) · Nie jeść ciężkiego posiłku ani nie pić kofeiny <strong>1–2 h przed</strong> · Zmyć makijaż przed masażem twarzy/Kobido · Zdjąć biżuterię i związać włosy · Zakaz spożywania alkoholu przed zabiegiem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instrukcja 10 kroków rozdzielania vouchera dla dwojga -->
+      <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card">
+        <h3 class="text-2xl font-semibold text-spa-espresso mb-3">Instrukcja krok po kroku: Rozdzielenie vouchera dla dwojga na dwa pojedyncze</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+            <span class="font-bold text-spa-gold">Krok 1–2</span>
+            <p class="mt-1 text-spa-espresso">Sprawdź ważność vouchera dla 2 osób i kwotę, jaką klient za niego zapłacił (z uwzględnieniem promocji z dnia zakupu).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+            <span class="font-bold text-spa-gold">Krok 3–4</span>
+            <p class="mt-1 text-spa-espresso">Ustal 2 pojedyncze masaże, jakie wybierają klienci, i oblicz ewentualną dopłatę w zakładce <em>Kalkulator</em>.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+            <span class="font-bold text-spa-gold">Krok 5–6</span>
+            <p class="mt-1 text-spa-espresso">Nabij na dotykaczce dwa nowe vouchery pojedyncze oraz ewentualną dopłatę od klienta.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+            <span class="font-bold text-spa-gold">Krok 7–8</span>
+            <p class="mt-1 text-spa-espresso"><strong>NIE spalamy</strong> starego vouchera! Zrób zdjęcie starego i nowych voucherów oraz paragonu.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+            <span class="font-bold text-spa-gold">Krok 9–10</span>
+            <p class="mt-1 text-spa-espresso">Wyślij maila do Kamy (<span class="font-mono">pomoctbs@gmail.com</span>) z prośbą o dezaktywację starego numeru. Poinformuj o 10-dniowym czasie realizacji.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-spa-sand border-t border-spa-latte py-4 px-4 sm:px-6 lg:px-8 text-xs text-spa-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Thai Bali Spa Poznań · ul. Stanisława Barańczaka 7 lok. U2, 60-537 Poznań</span>
+      <span>Wszystkie wpisane godziny w grafiku i notatki zapisują się automatycznie w przeglądarce.</span>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== BAZA DANYCH: MASAŻE ====================
+    const MASSAGES_DATA = [
+      {
+        id: 'balijski',
+        name: 'Masaż balijski',
+        category: 'relaks',
+        categoryLabel: 'Relaksacyjny',
+        summary: 'Płynny, głęboko odprężający masaż całego ciała łączący techniki akupresury, aromaterapii i delikatnego rozciągania.',
+        benefits: 'Stymuluje krążenie krwi i limfy, zmniejsza obrzęki, wycisza układ nerwowy i pobudza wydzielanie endorfin.',
+        forWhom: 'Dla osób zestresowanych, przemęczonych, szukających ukojenia i delikatniejszego dotyku niż w masażu tajskim.',
+        tip: 'Kategoria 2 w voucherach. Po zabiegu warto polecić jogurt do ciała Orientalne Piękno.'
+      },
+      {
+        id: 'stopy',
+        name: 'Masaż stóp – refleksologia',
+        category: 'relaks',
+        categoryLabel: 'Relaksacyjny',
+        summary: 'Prezycyjny ucisk punktów refleksorycznych na podeszwach, grzbietach stóp oraz łydkach.',
+        benefits: 'Przynosi natychmiastową ulgę zmęczonym i opuchniętym nogom, poprawia krążenie i przywraca równowagę całemu organizmowi.',
+        forWhom: 'Dla osób dużo chodzących, pracujących na stojąco lub wracających z podróży.',
+        tip: 'Świetny jako krótszy zabieg regeneracyjny lub uzupełnienie masażu pleców.'
+      },
+      {
+        id: 'tajski',
+        name: 'Masaż tajski tradycyjny',
+        category: 'intensywny',
+        categoryLabel: 'Intensywny',
+        summary: 'Tradycyjny masaż wykonywany bez olejku (w wygodnym stroju), łączący jogę pasywną, głęboką akupresurę, element fizjoterapii i Shiatsu.',
+        benefits: 'Rozluźnia głębokie napięcia mięśniowe, zwiększa elastyczność ścięgien i ruchomość stawów.',
+        forWhom: 'Dla osób aktywnych fizycznie, sportowców oraz klientów lubiących mocny, zdecydowany ucisk i rozciąganie.',
+        tip: 'Kategoria 1 (najwyższa) w voucherach. Uprzedź klienta, że masaż odbywa się w luźnym stroju.'
+      },
+      {
+        id: 'plecy',
+        name: 'Masaż pleców, ramion i głowy',
+        category: 'intensywny',
+        categoryLabel: 'Intensywny',
+        summary: 'Skoncentrowany masaż górnych partii ciała, gdzie kumuluje się najwięcej stresu i sztywności.',
+        benefits: 'Niweluje bóle karku, barków i odcinka lędźwiowego, rozluźnia napięciowe bóle głowy.',
+        forWhom: 'Idealny dla pracowników biurowych spędzających wiele godzin przed komputerem oraz kierowców.',
+        tip: 'Kategoria 1 w voucherach. Bardzo częsty wybór na pierwszą wizytę w spa.'
+      },
+      {
+        id: 'ujedrniajacy',
+        name: 'Masaż ujędrniający (z balsamem Phlov)',
+        category: 'intensywny',
+        categoryLabel: 'Intensywny / Modelujący',
+        summary: 'Dynamiczny masaż modelujący wykonywany na specjalistycznym balsamie Phlov z technologią lipo-transformacji YO-YO DE-ACTIVATOR.',
+        benefits: 'Intensywnie stymuluje mikrokrążenie, wygładza strukturę skóry, ujędrnia i wspomaga redukcję cellulitu.',
+        forWhom: 'Dla osób dbających o kondycję i sprężystość skóry ciała.',
+        tip: 'Świetnie łączy się w poleceniu domowym z peelingiem pomarańczowym Orientalne Piękno.'
+      },
+      {
+        id: 'kobido',
+        name: 'Masaż Kobido',
+        category: 'specjalny',
+        categoryLabel: 'Twarz / Liftingujący',
+        summary: 'Starożytna japońska sztuka manualnego liftingu twarzy, szyi i dekoltu łącząca masaż tkanek głębokich, akupresurę i drenaż limfatyczny.',
+        benefits: 'Poprawia owal twarzy, stymuluje produkcję kolagenu i elastyny, redukuje napięcia przy bruksizmie i bólach głowy.',
+        forWhom: 'Dla każdego, kto szuka naturalnego efektu odmłodzenia, rozświetlenia i rozluźnienia mięśni twarzy.',
+        tip: 'WAŻNE: Wyłączony z promocji Happy Hours! Klient powinien przyjść bez makijażu.'
+      },
+      {
+        id: 'kamienie',
+        name: 'Masaż gorącymi kamieniami',
+        category: 'rozgrzewajacy',
+        categoryLabel: 'Rozgrzewający',
+        summary: 'Głęboko relaksujący masaż z wykorzystaniem podgrzanych kamieni bazaltowych układanych i prowadzonych wzdłuż ciała.',
+        benefits: 'Ciepło kamieni potęguje działanie przeciwbólowe i rozluźniające, wspiera odporność oraz łagodzi dolegliwości reumatyczne.',
+        forWhom: 'Szczególnie polecany w okresie jesienno-zimowym oraz dla osób stale odczuwających chłód i spięcie mięśni.',
+        tip: 'Kategoria 3 w voucherach.'
+      },
+      {
+        id: 'swieca',
+        name: 'Masaż świecą aromatyczną',
+        category: 'rozgrzewajacy',
+        categoryLabel: 'Rozgrzewający',
+        summary: 'Zmysłowy rytuał wykonywany ciepłym, roztopionym olejkiem ze specjalnej aromatycznej świecy kosmetycznej.',
+        benefits: 'Głęboko odżywia, natłuszcza i wygładza skórę, otulając ciało kojącym ciepłem i zapachem.',
+        forWhom: 'Dla osób z przesuszoną skórą, szukających ciepłego, otulającego rytuału relaksacyjnego.',
+        tip: 'Kategoria 3 w voucherach. Często wybierany na prezent.'
+      },
+      {
+        id: 'dwojga',
+        name: 'Masaż dla dwojga',
+        category: 'specjalny',
+        categoryLabel: 'Dla Dwojga',
+        summary: 'Wspólna sesja w jednym gabinecie wykonywana równolegle przez dwoje masażystów. Każda osoba może wybrać inny masaż (tajski, balijski lub pleców, ramion i głowy).',
+        benefits: 'Wspólny czas wyciszenia i regeneracji dla par, przyjaciółek, mamy i córki.',
+        forWhom: 'Dla par oraz bliskich osób chcących przeżyć rytuał razem w jednym pokoju.',
+        tip: 'WAŻNE: Rezerwacja dla dwojga wymaga kontaktu telefonicznego z salonem (nie umawiamy bezpośrednio przez Booksy).'
+      }
+    ];
+
+    // ==================== BAZA DANYCH: KOSMETYKI ====================
+    const COSMETICS_DATA = [
+      {
+        name: 'Jogurt do ciała – Marakuja',
+        price: '49,00 zł',
+        tag: 'Nawilżenie i antyoksydacja',
+        ingredients: 'Masło Shea, kwas hialuronowy, witamina C, ekstrakt z marakui, prebiotyk BIOLIN/P',
+        effect: 'Intensywnie nawilża, koi skórę po zabiegu i działa przeciwstarzeniowo, pozostawiając egzotyczny zapach.'
+      },
+      {
+        name: 'Jogurt do ciała – Arbuz',
+        price: '49,00 zł',
+        tag: 'Kojenie i mikrobiom',
+        ingredients: 'Kompleks prebiotyczny BIOLIN/P, składniki nawilżające i łagodzące',
+        effect: 'Błyskawicznie koi podrażnienia, odbudowuje naturalny mikrobiom skóry i otula ją lekką warstwą ochronną.'
+      },
+      {
+        name: 'Jogurt do ciała – Pomarańcza',
+        price: '49,00 zł',
+        tag: 'Energia i elastyczność',
+        ingredients: 'Masło Shea, masło mango, skwalan, kwas hialuronowy, komórki macierzyste z pomarańczy, BIOLIN/P',
+        effect: 'Energetyzuje, poprawia jędrność i elastyczność skóry, idealny po porannych i popołudniowych masażach.'
+      },
+      {
+        name: 'Jogurt do ciała – Zielona Herbata',
+        price: '49,00 zł',
+        tag: 'Lekkość i ujędrnienie',
+        ingredients: 'Prebiotyki, masło Shea, olej bawełniany, ekstrakt z zielonej herbaty i żeń-szenia',
+        effect: 'Ma lekką konsystencję, błyskawicznie się wchłania bez uczucia lepkości, tonizuje i ujędrnia skórę.'
+      },
+      {
+        name: 'Rozświetlający peeling do ciała – Pomarańcza',
+        price: '69,00 zł',
+        tag: 'Wygładzenie i złoty blask',
+        ingredients: 'Kryształki cukru i soli, oleje z awokado, soi i orzechów makadamia, złote drobinki mineralne',
+        effect: 'Skutecznie złuszcza martwy naskórek, natłuszcza naturalnymi olejami i pozostawia subtelny złoty połysk.'
+      },
+      {
+        name: 'Nawilżający krem do twarzy z olejem arganowym',
+        price: '69,00 zł',
+        tag: 'Idealny po masażu Kobido',
+        ingredients: 'Olej arganowy, proteiny mleka koziego, witamina E, sterole roślinne, BIOLIN/P',
+        effect: 'Głęboko odżywia, ujędrnia i wygładza cerę; świetnie sprawdza się również jako baza pod makijaż.'
+      },
+      {
+        name: 'Żel pod prysznic – Drzewo cedrowe & Zielona herbata',
+        price: '45,00 zł',
+        tag: 'Codzienny relaks',
+        ingredients: 'Łagodne substancje myjące, ekstrakty roślinne o działaniu kojącym',
+        effect: 'Delikatnie oczyszcza bez przesuszania, koi podrażnienia i przedłuża w domu atmosferę spa.'
+      },
+      {
+        name: 'Szampon regenerujący do włosów',
+        price: '45,00 zł',
+        tag: 'Wzmocnienie i wygładzenie',
+        ingredients: 'Ekstrakt z hibiskusa, olej lniany, jedwab, betaina, hydrolizowana keratyna',
+        effect: 'Regeneruje zniszczone pasma, wygładza łuskę włosa i chroni wrażliwą skórę głowy.'
+      }
+    ];
+
+    // ==================== NAWIGACJA I TOASTY ====================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-spa-espresso text-spa-cream text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg border border-spa-gold/40 transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['start', 'grafik', 'masaze', 'kosmetyki', 'promocje', 'procedury'];
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const btn = document.getElementById('nav-' + t);
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-inactive');
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + tabName);
+      activeBtn.classList.remove('tab-inactive');
+      activeBtn.classList.add('tab-active');
+      localStorage.setItem('tbs_active_tab', tabName);
+    }
+
+    // ==================== RENDEROWANIE MASAŻY I KOSMETYKÓW ====================
+    function renderMassages(filter = 'all') {
+      const grid = document.getElementById('massages-grid');
+      const items = filter === 'all' ? MASSAGES_DATA : MASSAGES_DATA.filter(m => m.category === filter);
+
+      grid.innerHTML = items.map(m => `
+        <article class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card flex flex-col justify-between hover:border-spa-gold transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-spa-sand text-spa-cocoa">
+                ${m.categoryLabel}
+              </span>
+            </div>
+            <h3 class="text-2xl font-semibold text-spa-espresso leading-snug">${m.name}</h3>
+            <p class="text-xs text-spa-cocoa mt-2 leading-relaxed">${m.summary}</p>
+            <div class="mt-3 pt-3 border-t border-spa-latte/60 space-y-2 text-xs">
+              <div><strong class="text-spa-espresso">Działanie:</strong> <span class="text-spa-muted">${m.benefits}</span></div>
+              <div><strong class="text-spa-espresso">Dla kogo:</strong> <span class="text-spa-muted">${m.forWhom}</span></div>
+            </div>
+          </div>
+          <div class="mt-4 p-3 rounded-2xl bg-spa-cream border border-spa-latte/80 text-xs text-spa-espresso">
+            <span class="font-semibold text-spa-goldDark">Recepcja:</span> ${m.tip}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterMassages(category) {
+      document.querySelectorAll('.massage-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-espresso text-spa-cream transition';
+        } else {
+          btn.className = 'massage-filter-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-spa-sand text-spa-cocoa hover:bg-spa-latte transition';
+        }
+      });
+      renderMassages(category);
+    }
+
+    function renderCosmetics() {
+      const grid = document.getElementById('cosmetics-grid');
+      grid.innerHTML = COSMETICS_DATA.map(c => `
+        <article class="bg-white rounded-3xl p-5 border border-spa-latte shadow-card flex flex-col justify-between hover:border-spa-gold transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-spa-sand text-spa-cocoa">${c.tag}</span>
+              <span class="text-base font-bold text-spa-goldDark shrink-0">${c.price}</span>
+            </div>
+            <h3 class="text-xl font-semibold text-spa-espresso leading-snug">${c.name}</h3>
+            <p class="text-xs text-spa-muted mt-2 leading-relaxed">${c.effect}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-spa-latte/60 text-[11px] text-spa-cocoa">
+            <strong class="text-spa-espresso">Składniki aktywne:</strong> ${c.ingredients}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==================== WYSZUKIWARKA GLOBALNA ====================
+    function setupGlobalSearch() {
+      const input = document.getElementById('global-search');
+      const clearBtn = document.getElementById('clear-search');
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-results-list');
+      const label = document.getElementById('search-query-label');
+
+      const STATIC_TOPICS = [
+        { title: 'Happy Hours (11:00–15:00)', desc: '1 os: 139/159 zł, 2 os: 239/259 zł. Bez Kobido. Zmiana ręczna w Booksy.', tab: 'promocje', type: 'Promocja' },
+        { title: 'Promocja Wtorki i Piątki –50%', desc: '50% rabatu na masaże wykonywane na miejscu. Nie dotyczy zakupu voucherów.', tab: 'promocje', type: 'Promocja' },
+        { title: 'Dopłata za inną lokalizację', desc: '1 osoba = 40 zł, 2 osoby = 70 zł za realizację vouchera z innego miasta.', tab: 'promocje', type: 'Cennik' },
+        { title: 'Raport okresowy z kasy (15. i 31. dnia)', desc: '2x strzałka w prawo → FISKALNE → OKRESOWY → WEDŁUG DAT → PODSUMOWANIE.', tab: 'procedury', type: 'Kasa fiskalna' },
+        { title: '4 białe koperty na koniec miesiąca', desc: '1. Wybieranie, 2. Paragony z NIP-em, 3. Kopia faktury, 4. Anulowane paragony.', tab: 'procedury', type: 'Dokumenty' },
+        { title: 'Rozdzielenie vouchera dla dwojga', desc: 'Nie spalamy starego vouchera! Wysyłamy numer do Kamy (pomoctbs@gmail.com).', tab: 'procedury', type: 'Vouchery' },
+        { title: 'Zwroty i ważność voucherów', desc: '0 dni zwrotu stacjonarnie, 14 dni online. Brak przedłużania przeterminowanych.', tab: 'procedury', type: 'Vouchery' }
+      ];
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          panel.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+          return;
+        }
+        clearBtn.classList.remove('hidden');
+        panel.classList.remove('hidden');
+        label.textContent = `"${input.value.trim()}"`;
+
+        const matches = [];
+
+        MASSAGES_DATA.forEach(m => {
+          if (`${m.name} ${m.summary} ${m.benefits} ${m.forWhom} ${m.tip}`.toLowerCase().includes(q)) {
+            matches.push({ title: m.name, desc: m.summary, tab: 'masaze', type: 'Masaż' });
+          }
+        });
+
+        COSMETICS_DATA.forEach(c => {
+          if (`${c.name} ${c.ingredients} ${c.effect} ${c.price}`.toLowerCase().includes(q)) {
+            matches.push({ title: `${c.name} (${c.price})`, desc: c.effect, tab: 'kosmetyki', type: 'Kosmetyk' });
+          }
+        });
+
+        STATIC_TOPICS.forEach(s => {
+          if (`${s.title} ${s.desc}`.toLowerCase().includes(q)) {
+            matches.push(s);
+          }
+        });
+
+        if (matches.length === 0) {
+          list.innerHTML = `<p class="text-sm text-spa-muted col-span-full">Brak dokładnych dopasowań dla wpisanej frazy.</p>`;
+          return;
+        }
+
+        list.innerHTML = matches.map(item => `
+          <button onclick="switchTab('${item.tab}'); clearGlobalSearch();" class="text-left p-4 rounded-2xl bg-spa-cream hover:bg-spa-sand border border-spa-latte transition">
+            <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-spa-gold/20 text-spa-goldDark">${item.type}</span>
+            <div class="font-semibold text-spa-espresso text-sm mt-1.5">${item.title}</div>
+            <p class="text-xs text-spa-muted mt-1 line-clamp-2">${item.desc}</p>
+          </button>
+        `).join('');
+      });
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('global-search');
+      input.value = '';
+      document.getElementById('search-results-panel').classList.add('hidden');
+      document.getElementById('clear-search').classList.add('hidden');
+    }
+
+    // ==================== KALKULATOR ROZDZIELANIA VOUCHERA ====================
+    function calculateVoucherSplit() {
+      const oldVal = parseFloat(document.getElementById('calc-old-voucher').value) || 0;
+      const new1 = parseFloat(document.getElementById('calc-new-1').value) || 0;
+      const new2 = parseFloat(document.getElementById('calc-new-2').value) || 0;
+
+      const newSum = new1 + new2;
+      document.getElementById('calc-new-sum').textContent = `${newSum.toFixed(0)} zł`;
+
+      if (oldVal === 0 && newSum === 0) {
+        document.getElementById('calc-diff').textContent = '0 zł';
+        document.getElementById('calc-note').textContent = 'Wpisz kwoty powyżej, aby obliczyć różnicę.';
+        return;
+      }
+
+      const diff = newSum - oldVal;
+      if (diff > 0) {
+        document.getElementById('calc-diff').textContent = `${diff.toFixed(0)} zł`;
+        document.getElementById('calc-note').textContent = `Klient dopłaca ${diff.toFixed(0)} zł na kasie (nabij dwa nowe vouchery + dopłatę).`;
+      } else if (diff === 0) {
+        document.getElementById('calc-diff').textContent = '0 zł';
+        document.getElementById('calc-note').textContent = 'Wartość nowych voucherów jest równa staremu — brak dopłaty.';
+      } else {
+        document.getElementById('calc-diff').textContent = '0 zł';
+        document.getElementById('calc-note').textContent = `Nowe vouchery są tańsze o ${Math.abs(diff).toFixed(0)} zł — nie wydajemy reszty gotówką.`;
+      }
+    }
+
+    // ==================== INTERAKTYWNY GRAFIK PRACY ====================
+    const POLISH_DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+    const POLISH_MONTHS = [
+      'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
+      'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
+    ];
+
+    // Elastyczne parsowanie godziny: "11" -> 11.0, "11:30" -> 11.5, "11.5" -> 11.5, "11,30" -> 11.5
+    function parseHourInput(raw) {
+      if (raw === null || raw === undefined) return null;
+      const str = String(raw).trim().replace(',', '.');
+      if (!str) return null;
+
+      if (str.includes(':')) {
+        const parts = str.split(':');
+        const h = parseFloat(parts[0]);
+        const m = parseFloat(parts[1] || '0');
+        if (isNaN(h) || isNaN(m)) return null;
+        return h + (m / 60);
+      }
+
+      const num = parseFloat(str);
+      if (isNaN(num)) return null;
+      // Jeśli wpisano np. 11.30 jako 30 minut
+      const whole = Math.floor(num);
+      const frac = num - whole;
+      if (Math.abs(frac - 0.3) < 0.001) {
+        return whole + 0.5;
+      }
+      return num;
+    }
+
+    function calcShiftHours(fromRaw, toRaw) {
+      const start = parseHourInput(fromRaw);
+      const end = parseHourInput(toRaw);
+      if (start === null || end === null) return 0;
+      let diff = end - start;
+      if (diff < 0) diff += 24;
+      return Math.round(diff * 100) / 100;
+    }
+
+    function formatHoursPL(val) {
+      return val.toFixed(2).replace('.', ',') + ' h';
+    }
+
+    function getScheduleStorageKey(year, month) {
+      return `tbs_poznan_schedule_${year}_${month}`;
+    }
+
+    function loadMonthData(year, month) {
+      try {
+        const saved = localStorage.getItem(getScheduleStorageKey(year, month));
+        return saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMonthData(year, month, data) {
+      try {
+        localStorage.setItem(getScheduleStorageKey(year, month), JSON.stringify(data));
+      } catch (e) {
+        // Ignoruj błędy limitu pamięci
+      }
+    }
+
+    function renderSchedule() {
+      const yearInput = document.getElementById('schedule-year');
+      const monthSelect = document.getElementById('schedule-month');
+
+      let year = parseInt(yearInput.value, 10);
+      if (isNaN(year) || year < 2000 || year > 2100) {
+        year = 2027;
+        yearInput.value = 2027;
+      }
+      const month = parseInt(monthSelect.value, 10);
+
+      localStorage.setItem('tbs_selected_year', year);
+      localStorage.setItem('tbs_selected_month', month);
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthData = loadMonthData(year, month);
+      const tbody = document.getElementById('schedule-tbody');
+
+      let rowsHtml = '';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(year, month, day);
+        const dayOfWeekIdx = dateObj.getDay();
+        const dayName = POLISH_DAYS[dayOfWeekIdx];
+
+        const isWeekend = dayOfWeekIdx === 0 || dayOfWeekIdx === 6;
+        const isPromoDay = dayOfWeekIdx === 2 || dayOfWeekIdx === 5; // Wtorek lub Piątek
+
+        let rowBg = 'bg-white hover:bg-spa-cream/70';
+        let badgeHtml = '';
+        if (isWeekend) {
+          rowBg = 'bg-spa-sand/65 hover:bg-spa-sand';
+        } else if (isPromoDay) {
+          rowBg = 'bg-amber-50/45 hover:bg-amber-50/80';
+          badgeHtml = '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">-50%</span>';
+        }
+
+        const d = monthData[day] || { ogFrom: '', ogTo: '', owFrom: '', owTo: '' };
+        const ogHours = calcShiftHours(d.ogFrom, d.ogTo);
+        const owHours = calcShiftHours(d.owFrom, d.owTo);
+        const dayTotal = ogHours + owHours;
+
+        rowsHtml += `
+          <tr class="${rowBg} transition" data-day="${day}">
+            <td class="py-2 px-3 text-center font-semibold text-spa-espresso border-r border-spa-latte/70">${day}</td>
+            <td class="py-2 px-3 text-left text-spa-cocoa capitalize border-r border-spa-latte/70">
+              ${dayName}${badgeHtml}
+            </td>
+
+            <!-- Oliwia Grzelak -->
+            <td class="py-1.5 px-1.5 border-r border-spa-latte/50">
+              <input
+                type="text"
+                inputmode="decimal"
+                placeholder="—"
+                value="${d.ogFrom || ''}"
+                oninput="onShiftInput(${day}, 'ogFrom', this.value)"
+                class="w-full text-center py-1.5 px-1 rounded-xl bg-spa-cream/80 border border-spa-latte text-spa-espresso font-medium text-sm"
+              />
+            </td>
+            <td class="py-1.5 px-1.5 border-r border-spa-latte/50">
+              <input
+                type="text"
+                inputmode="decimal"
+                placeholder="—"
+                value="${d.ogTo || ''}"
+                oninput="onShiftInput(${day}, 'ogTo', this.value)"
+                class="w-full text-center py-1.5 px-1 rounded-xl bg-spa-cream/80 border border-spa-latte text-spa-espresso font-medium text-sm"
+              />
+            </td>
+            <td id="cell-og-${day}" class="py-2 px-2 text-center font-semibold text-spa-cocoa border-r border-spa-latte">
+              ${ogHours > 0 ? formatHoursPL(ogHours) : '<span class="text-spa-muted/40">0,00 h</span>'}
+            </td>
+
+            <!-- Oliwia Wojtczak -->
+            <td class="py-1.5 px-1.5 border-r border-spa-latte/50">
+              <input
+                type="text"
+                inputmode="decimal"
+                placeholder="—"
+                value="${d.owFrom || ''}"
+                oninput="onShiftInput(${day}, 'owFrom', this.value)"
+                class="w-full text-center py-1.5 px-1 rounded-xl bg-spa-cream/80 border border-spa-latte text-spa-espresso font-medium text-sm"
+              />
+            </td>
+            <td class="py-1.5 px-1.5 border-r border-spa-latte/50">
+              <input
+                type="text"
+                inputmode="decimal"
+                placeholder="—"
+                value="${d.owTo || ''}"
+                oninput="onShiftInput(${day}, 'owTo', this.value)"
+                class="w-full text-center py-1.5 px-1 rounded-xl bg-spa-cream/80 border border-spa-latte text-spa-espresso font-medium text-sm"
+              />
+            </td>
+            <td id="cell-ow-${day}" class="py-2 px-2 text-center font-semibold text-spa-cocoa border-r border-spa-latte">
+              ${owHours > 0 ? formatHoursPL(owHours) : '<span class="text-spa-muted/40">0,00 h</span>'}
+            </td>
+
+            <!-- Suma dnia -->
+            <td id="cell-total-${day}" class="py-2 px-2 text-center font-bold text-spa-espresso bg-spa-cream/40">
+              ${dayTotal > 0 ? formatHoursPL(dayTotal) : '<span class="text-spa-muted/40">0,00 h</span>'}
+            </td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
+      recalculateMonthlyTotals(year, month);
+    }
+
+    function onShiftInput(day, field, value) {
+      const year = parseInt(document.getElementById('schedule-year').value, 10);
+      const month = parseInt(document.getElementById('schedule-month').value, 10);
+      const monthData = loadMonthData(year, month);
+
+      if (!monthData[day]) {
+        monthData[day] = { ogFrom: '', ogTo: '', owFrom: '', owTo: '' };
+      }
+      monthData[day][field] = value;
+      saveMonthData(year, month, monthData);
+
+      const ogHours = calcShiftHours(monthData[day].ogFrom, monthData[day].ogTo);
+      const owHours = calcShiftHours(monthData[day].owFrom, monthData[day].owTo);
+      const dayTotal = ogHours + owHours;
+
+      document.getElementById(`cell-og-${day}`).innerHTML = ogHours > 0 ? formatHoursPL(ogHours) : '<span class="text-spa-muted/40">0,00 h</span>';
+      document.getElementById(`cell-ow-${day}`).innerHTML = owHours > 0 ? formatHoursPL(owHours) : '<span class="text-spa-muted/40">0,00 h</span>';
+      document.getElementById(`cell-total-${day}`).innerHTML = dayTotal > 0 ? formatHoursPL(dayTotal) : '<span class="text-spa-muted/40">0,00 h</span>';
+
+      recalculateMonthlyTotals(year, month);
+    }
+
+    function recalculateMonthlyTotals(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthData = loadMonthData(year, month);
+
+      let sumOG = 0;
+      let sumOW = 0;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = monthData[day];
+        if (d) {
+          sumOG += calcShiftHours(d.ogFrom, d.ogTo);
+          sumOW += calcShiftHours(d.owFrom, d.owTo);
+        }
+      }
+
+      const totalAll = sumOG + sumOW;
+      const ogStr = formatHoursPL(sumOG);
+      const owStr = formatHoursPL(sumOW);
+      const totalStr = formatHoursPL(totalAll);
+
+      document.getElementById('top-sum-og').textContent = ogStr;
+      document.getElementById('top-sum-ow').textContent = owStr;
+      document.getElementById('top-sum-total').textContent = totalStr;
+
+      document.getElementById('foot-sum-og').textContent = ogStr;
+      document.getElementById('foot-sum-ow').textContent = owStr;
+      document.getElementById('foot-sum-total').textContent = totalStr;
+    }
+
+    function copyScheduleSummary() {
+      const year = parseInt(document.getElementById('schedule-year').value, 10);
+      const month = parseInt(document.getElementById('schedule-month').value, 10);
+      const monthName = POLISH_MONTHS[month];
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthData = loadMonthData(year, month);
+
+      let lines = [`Thai Bali Spa Poznań – Grafik: ${monthName} ${year}`];
+      let sumOG = 0;
+      let sumOW = 0;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = monthData[day];
+        if (!d) continue;
+        const ogH = calcShiftHours(d.ogFrom, d.ogTo);
+        const owH = calcShiftHours(d.owFrom, d.owTo);
+        if (ogH > 0 || owH > 0 || d.ogFrom || d.owFrom) {
+          const dayName = POLISH_DAYS[new Date(year, month, day).getDay()];
+          const parts = [];
+          if (d.ogFrom || d.ogTo) parts.push(`Oliwia G.: ${d.ogFrom || '?'}–${d.ogTo || '?'} (${formatHoursPL(ogH)})`);
+          if (d.owFrom || d.owTo) parts.push(`Oliwia W.: ${d.owFrom || '?'}–${d.owTo || '?'} (${formatHoursPL(owH)})`);
+          lines.push(`${day} (${dayName}): ${parts.join(' | ')}`);
+        }
+        sumOG += ogH;
+        sumOW += owH;
+      }
+
+      lines.push('---');
+      lines.push(`Suma Oliwia Grzelak: ${formatHoursPL(sumOG)}`);
+      lines.push(`Suma Oliwia Wojtczak: ${formatHoursPL(sumOW)}`);
+      lines.push(`Łącznie salon: ${formatHoursPL(sumOG + sumOW)}`);
+
+      const textArea = document.createElement('textarea');
+      textArea.value = lines.join('\n');
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      textArea.remove();
+
+      showToast('Skopiowano grafik do schowka — możesz go wkleić na WhatsAppie!');
+    }
+
+    function exportScheduleCSV() {
+      const year = parseInt(document.getElementById('schedule-year').value, 10);
+      const month = parseInt(document.getElementById('schedule-month').value, 10);
+      const monthName = POLISH_MONTHS[month];
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthData = loadMonthData(year, month);
+
+      let csv = '\uFEFFDzień;Dzień tygodnia;Oliwia Grzelak Od;Oliwia Grzelak Do;Oliwia Grzelak Godziny;Oliwia Wojtczak Od;Oliwia Wojtczak Do;Oliwia Wojtczak Godziny;Suma dnia\n';
+      let sumOG = 0;
+      let sumOW = 0;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayName = POLISH_DAYS[new Date(year, month, day).getDay()];
+        const d = monthData[day] || { ogFrom: '', ogTo: '', owFrom: '', owTo: '' };
+        const ogH = calcShiftHours(d.ogFrom, d.ogTo);
+        const owH = calcShiftHours(d.owFrom, d.owTo);
+        sumOG += ogH;
+        sumOW += owH;
+        csv += `${day};${dayName};${d.ogFrom};${d.ogTo};${ogH.toFixed(2).replace('.', ',')};${d.owFrom};${d.owTo};${owH.toFixed(2).replace('.', ',')};${(ogH + owH).toFixed(2).replace('.', ',')}\n`;
+      }
+      csv += `SUMA MIESIĄCA;;;;${sumOG.toFixed(2).replace('.', ',')};;;${sumOW.toFixed(2).replace('.', ',')};${(sumOG + sumOW).toFixed(2).replace('.', ',')}\n`;
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Grafik_Thai_Bali_Spa_Poznan_${monthName}_${year}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Pobrano plik CSV gotowy do wysłania lub otwarcia w Excelu.');
+    }
+
+    function clearCurrentMonthSchedule() {
+      const year = parseInt(document.getElementById('schedule-year').value, 10);
+      const month = parseInt(document.getElementById('schedule-month').value, 10);
+      localStorage.removeItem(getScheduleStorageKey(year, month));
+      renderSchedule();
+      showToast(`Wyczyszczono godziny dla miesiąca: ${POLISH_MONTHS[month]} ${year}.`);
+    }
+
+    // ==================== INICJALIZACJA APLIKACJI ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMassages('all');
+      renderCosmetics();
+      setupGlobalSearch();
+
+      // Notatnik recepcji
+      const notesEl = document.getElementById('reception-notes');
+      notesEl.value = localStorage.getItem('tbs_reception_notes') || '';
+      notesEl.addEventListener('input', () => {
+        localStorage.setItem('tbs_reception_notes', notesEl.value);
+      });
+
+      // Ustawienie roku i miesiąca grafiku
+      const savedYear = localStorage.getItem('tbs_selected_year') || '2027';
+      const savedMonth = localStorage.getItem('tbs_selected_month') || '0';
+      const yearInput = document.getElementById('schedule-year');
+      const monthSelect = document.getElementById('schedule-month');
+
+      yearInput.value = savedYear;
+      monthSelect.value = savedMonth;
+
+      yearInput.addEventListener('change', renderSchedule);
+      monthSelect.addEventListener('change', renderSchedule);
+      renderSchedule();
+
+      // Przywrócenie ostatniej zakładki
+      const lastTab = localStorage.getItem('tbs_active_tab') || 'start';
+      switchTab(lastTab);
+    });
+  </script>
+</body>
+</html>
