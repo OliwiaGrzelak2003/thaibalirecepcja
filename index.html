@@ -105,7 +105,7 @@
         <input
           id="global-search"
           type="text"
-          placeholder="Szukaj masażu, kosmetyku, procedury..."
+          placeholder="Szukaj masażu, przeciwwskazania, procedury..."
           class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-spa-cocoa/70 border border-spa-gold/30 text-sm text-spa-cream placeholder-spa-latte/60 transition"
         />
         <svg class="w-4 h-4 text-spa-gold absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -139,6 +139,9 @@
         <button onclick="switchTab('procedury')" id="nav-procedury" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
           <span>📋</span> Vouchery, Kasa i FAQ
         </button>
+        <button onclick="switchTab('zamowienia')" id="nav-zamowienia" class="tab-inactive px-4 py-2.5 rounded-2xl text-sm font-medium transition flex items-center gap-2">
+          <span>📦</span> Zamówienia
+        </button>
       </div>
     </nav>
   </header>
@@ -169,7 +172,7 @@
             Witaj w bazie wiedzy Thai Bali Spa
           </h1>
           <p class="text-spa-latte/90 text-sm sm:text-base mt-3 leading-relaxed">
-            Wszystkie opisy masaży ze strony salonu, składy i ceny kosmetyków <em>Orientalne Piękno</em>, zasady rozliczania voucherów, raporty kasowe oraz automatyczny grafik zmian w jednym miejscu.
+            Wszystkie opisy i przeciwwskazania masaży ze strony salonu, składy i ceny kosmetyków <em>Orientalne Piękno</em>, zasady rozliczania voucherów, raporty kasowe, lista zamówień oraz automatyczny grafik zmian w jednym miejscu.
           </p>
           <div class="flex flex-wrap gap-3 mt-6">
             <button onclick="switchTab('grafik')" class="px-5 py-2.5 rounded-2xl bg-spa-gold hover:bg-spa-goldDark text-white text-sm font-semibold transition shadow-sm">
@@ -177,6 +180,9 @@
             </button>
             <button onclick="switchTab('promocje')" class="px-5 py-2.5 rounded-2xl bg-spa-cream/15 hover:bg-spa-cream/25 text-spa-cream border border-spa-cream/20 text-sm font-medium transition">
               Kalkulator Dopłat Vouchera
+            </button>
+            <button onclick="switchTab('zamowienia')" class="px-5 py-2.5 rounded-2xl bg-spa-cream/15 hover:bg-spa-cream/25 text-spa-cream border border-spa-cream/20 text-sm font-medium transition">
+              Lista Zamówień 📦
             </button>
           </div>
         </div>
@@ -215,20 +221,20 @@
           <h2 class="text-2xl font-semibold text-spa-espresso">Najczęstsze sytuacje na recepcji</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <button onclick="switchTab('masaze')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
-              <div class="font-semibold text-spa-espresso text-sm">🪷 Jaki masaż polecić klientowi?</div>
-              <p class="text-xs text-spa-muted mt-1">Porównanie 9 masaży: relaksacyjne, intensywne, rozgrzewające, Kobido i dla dwojga.</p>
+              <div class="font-semibold text-spa-espresso text-sm">🪷 Masaże i przeciwwskazania</div>
+              <p class="text-xs text-spa-muted mt-1">9 masaży z dopasowanymi przeciwwskazaniami (ciąża, osteoporoza, skóra, krew) i wskazówkami.</p>
             </button>
             <button onclick="switchTab('kosmetyki')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
               <div class="font-semibold text-spa-espresso text-sm">✨ Co polecić po zabiegu?</div>
               <p class="text-xs text-spa-muted mt-1">Kosmetyki Orientalne Piękno (45–69 zł) ze składnikami i dopasowaniem do masażu.</p>
             </button>
-            <button onclick="switchTab('procedury')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
-              <div class="font-semibold text-spa-espresso text-sm">🎟️ Rozdzielenie vouchera dla 2 osób</div>
-              <p class="text-xs text-spa-muted mt-1">Instrukcja krok po kroku + zasada niewypalania starego vouchera.</p>
+            <button onclick="switchTab('zamowienia')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
+              <div class="font-semibold text-spa-espresso text-sm">📦 Produkty do zamówienia dla szefów</div>
+              <p class="text-xs text-spa-muted mt-1">Wpisz produkt, ilość i pilność (np. na już – kończy się) i skopiuj wiadomość jednym kliknięciem.</p>
             </button>
             <button onclick="switchTab('procedury')" class="text-left p-4 rounded-2xl bg-spa-sand/70 hover:bg-spa-sand border border-spa-latte/70 transition">
               <div class="font-semibold text-spa-espresso text-sm">🧾 Raport okresowy 15. i 31. dnia</div>
-              <p class="text-xs text-spa-muted mt-1">Ścieżka na kasie fiskalnej oraz podział na 4 białe koperty na koniec miesiąca.</p>
+              <p class="text-xs text-spa-muted mt-1">Ścieżka na kasie fiskalnej, rozdzielanie voucherów oraz podział na 4 białe koperty.</p>
             </button>
           </div>
 
@@ -410,8 +416,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Oferta Thai Bali Spa Poznań</span>
-          <h2 class="text-3xl sm:text-4xl font-semibold text-spa-espresso mt-1">Katalog Masaży i Wskazówki dla Recepcji</h2>
-          <p class="text-sm text-spa-muted mt-1">Kliknij kategorię, aby szybko dobrać zabieg do potrzeb klienta.</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-spa-espresso mt-1">Katalog Masaży, Przeciwwskazania i Wskazówki</h2>
+          <p class="text-sm text-spa-muted mt-1">Każdy masaż ma dopasowane przeciwwskazania (m.in. ciąża, osteoporoza, choroby skóry i krwi). W razie wątpliwości rekomenduj konsultację lekarską.</p>
         </div>
 
         <!-- Filtry kategorii masaży -->
@@ -685,17 +691,115 @@
       </div>
     </section>
 
+    <!-- ==================== ZAKŁADKA 7: ZAMÓWIENIA DLA SZEFÓW ==================== -->
+    <section id="tab-zamowienia" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 border border-spa-latte shadow-card space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-spa-latte pb-4">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-spa-gold font-semibold">Zaopatrzenie salonu</span>
+            <h2 class="text-3xl sm:text-4xl font-semibold text-spa-espresso mt-1">Produkty do zamówienia dla szefostwa</h2>
+            <p class="text-sm text-spa-muted mt-1">
+              Wpisz produkt, ilość oraz zaznacz pilność — poniżej od razu wygeneruje się gotowa wiadomość do skopiowania i wysłania szefom.
+            </p>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full bg-spa-sand text-spa-cocoa font-medium self-start md:self-auto">
+            Zapisuje się automatycznie
+          </span>
+        </div>
+
+        <!-- Formularz dodawania produktu: Produkt | Ilość | Pilność -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-spa-cream p-4 rounded-2xl border border-spa-latte">
+          <div class="md:col-span-5">
+            <label for="order-product" class="block text-xs font-semibold text-spa-cocoa mb-1">Produkt</label>
+            <input
+              id="order-product"
+              type="text"
+              placeholder="np. Olejek kokosowy, ręczniki, jednorazówki..."
+              onkeydown="if(event.key==='Enter') addOrderItem()"
+              class="w-full rounded-2xl bg-white border border-spa-latte px-4 py-2.5 text-sm text-spa-espresso"
+            />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="order-qty" class="block text-xs font-semibold text-spa-cocoa mb-1">Ilość</label>
+            <input
+              id="order-qty"
+              type="text"
+              placeholder="np. 2 butelki, 1 karton"
+              onkeydown="if(event.key==='Enter') addOrderItem()"
+              class="w-full rounded-2xl bg-white border border-spa-latte px-4 py-2.5 text-sm text-spa-espresso"
+            />
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="order-urgency" class="block text-xs font-semibold text-spa-cocoa mb-1">Pilność</label>
+            <select
+              id="order-urgency"
+              class="w-full rounded-2xl bg-white border border-spa-latte px-3 py-2.5 text-sm font-medium text-spa-espresso"
+            >
+              <option value="ultra">🚨 Na już (ultra ważne – kończy się!)</option>
+              <option value="pilne">⚡ Pilne</option>
+              <option value="zwykle">• Zwykłe do zamówienia</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2 flex items-end">
+            <button
+              type="button"
+              onclick="addOrderItem()"
+              class="w-full py-2.5 px-4 rounded-2xl bg-spa-espresso hover:bg-spa-cocoa text-spa-cream text-sm font-semibold transition shadow-sm"
+            >
+              + Dodaj
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista dodanych pozycji -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-semibold text-spa-espresso">Aktualna lista braków</h3>
+            <button onclick="clearOrderList()" class="text-xs text-rose-700 hover:underline font-medium">
+              Wyczyść całą listę
+            </button>
+          </div>
+          <div id="order-items-list" class="space-y-2">
+            <!-- Elementy generowane przez JS -->
+          </div>
+        </div>
+
+        <!-- Gotowa wiadomość do wysłania szefom -->
+        <div class="rounded-2xl bg-spa-sand/80 border border-spa-latte p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-spa-espresso">Gotowa wiadomość dla szefów:</span>
+            <button
+              type="button"
+              onclick="copyOrderMessage()"
+              class="px-4 py-2 rounded-2xl bg-spa-gold hover:bg-spa-goldDark text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+            >
+              📋 Kopiuj wiadomość dla szefów
+            </button>
+          </div>
+          <textarea
+            id="order-message-output"
+            rows="6"
+            readonly
+            class="w-full rounded-2xl bg-white border border-spa-latte p-3.5 text-sm text-spa-espresso leading-relaxed"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="bg-spa-sand border-t border-spa-latte py-4 px-4 sm:px-6 lg:px-8 text-xs text-spa-muted">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span>Thai Bali Spa Poznań · ul. Stanisława Barańczaka 7 lok. U2, 60-537 Poznań</span>
-      <span>Wszystkie wpisane godziny w grafiku i notatki zapisują się automatycznie w przeglądarce.</span>
+      <span>Wszystkie wpisane godziny w grafiku, lista zamówień i notatki zapisują się automatycznie w przeglądarce.</span>
     </div>
   </footer>
 
   <script>
-    // ==================== BAZA DANYCH: MASAŻE ====================
+    // ==================== BAZA DANYCH: MASAŻE I PRZECIWWSKAZANIA ====================
     const MASSAGES_DATA = [
       {
         id: 'balijski',
@@ -705,6 +809,7 @@
         summary: 'Płynny, głęboko odprężający masaż całego ciała łączący techniki akupresury, aromaterapii i delikatnego rozciągania.',
         benefits: 'Stymuluje krążenie krwi i limfy, zmniejsza obrzęki, wycisza układ nerwowy i pobudza wydzielanie endorfin.',
         forWhom: 'Dla osób zestresowanych, przemęczonych, szukających ukojenia i delikatniejszego dotyku niż w masażu tajskim.',
+        contraindications: 'Ciąża (zwłaszcza I trymestr oraz ciąża z powikłaniami), ostre stany zapalne, gorączka i infekcje, choroby skóry (grzybica, wypryski ropne, rany, oparzenia), zaburzenia krzepliwości krwi, zakrzepica i zaawansowane żylaki, świeże urazy/złamania, choroby nowotworowe w trakcie leczenia, alkohol.',
         tip: 'Kategoria 2 w voucherach. Po zabiegu warto polecić jogurt do ciała Orientalne Piękno.'
       },
       {
@@ -715,6 +820,7 @@
         summary: 'Prezycyjny ucisk punktów refleksorycznych na podeszwach, grzbietach stóp oraz łydkach.',
         benefits: 'Przynosi natychmiastową ulgę zmęczonym i opuchniętym nogom, poprawia krążenie i przywraca równowagę całemu organizmowi.',
         forWhom: 'Dla osób dużo chodzących, pracujących na stojąco lub wracających z podróży.',
+        contraindications: 'Zakrzepica żył głębokich, stany zapalne żył i rozległe żylaki stóp/łydek, choroby skóry stóp (grzybica, kurzajki, pęknięcia, rany, owrzodzenia), osteoporoza zaawansowana w obrębie stóp, świeże skręcenia/złamania, gorączka, ciąża zagrożona lub wymagająca ostrożności.',
         tip: 'Świetny jako krótszy zabieg regeneracyjny lub uzupełnienie masażu pleców.'
       },
       {
@@ -725,6 +831,7 @@
         summary: 'Tradycyjny masaż wykonywany bez olejku (w wygodnym stroju), łączący jogę pasywną, głęboką akupresurę, element fizjoterapii i Shiatsu.',
         benefits: 'Rozluźnia głębokie napięcia mięśniowe, zwiększa elastyczność ścięgien i ruchomość stawów.',
         forWhom: 'Dla osób aktywnych fizycznie, sportowców oraz klientów lubiących mocny, zdecydowany ucisk i rozciąganie.',
+        contraindications: 'Osteoporoza (mocne uciski i rozciąganie stawów są przeciwwskazane!), ciąża, choroby krwi i zaburzenia krzepnięcia, zakrzepica, przepukliny kręgosłupa w ostrym stanie, świeże urazy/złamania/zwichnięcia, stany po operacjach, stany zapalne i gorączka.',
         tip: 'Kategoria 1 (najwyższa) w voucherach. Uprzedź klienta, że masaż odbywa się w luźnym stroju.'
       },
       {
@@ -735,6 +842,7 @@
         summary: 'Skoncentrowany masaż górnych partii ciała, gdzie kumuluje się najwięcej stresu i sztywności.',
         benefits: 'Niweluje bóle karku, barków i odcinka lędźwiowego, rozluźnia napięciowe bóle głowy.',
         forWhom: 'Idealny dla pracowników biurowych spędzających wiele godzin przed komputerem oraz kierowców.',
+        contraindications: 'Osteoporoza, zmiany skórne, wypryski, rany lub oparzenia na plecach, karku i skórze głowy, choroby krwi / skłonność do siniaków / leki przeciwzakrzepowe, świeże kontuzje barków lub kręgosłupa, gorączka i infekcje, nieuregulowane nadciśnienie.',
         tip: 'Kategoria 1 w voucherach. Bardzo częsty wybór na pierwszą wizytę w spa.'
       },
       {
@@ -745,6 +853,7 @@
         summary: 'Dynamiczny masaż modelujący wykonywany na specjalistycznym balsamie Phlov z technologią lipo-transformacji YO-YO DE-ACTIVATOR.',
         benefits: 'Intensywnie stymuluje mikrokrążenie, wygładza strukturę skóry, ujędrnia i wspomaga redukcję cellulitu.',
         forWhom: 'Dla osób dbających o kondycję i sprężystość skóry ciała.',
+        contraindications: 'Ciąża, karmienie piersią (w razie wątpliwości warto sprawdzić skład kosmetyku i skonsultować z lekarzem), zaburzenia krzepliwości krwi, zakrzepica i wyraźne żylaki, zmiany skórne, alergie na składniki kosmetyków, stany zapalne, gorączka, choroby nowotworowe.',
         tip: 'Świetnie łączy się w poleceniu domowym z peelingiem pomarańczowym Orientalne Piękno.'
       },
       {
@@ -755,6 +864,7 @@
         summary: 'Starożytna japońska sztuka manualnego liftingu twarzy, szyi i dekoltu łącząca masaż tkanek głębokich, akupresurę i drenaż limfatyczny.',
         benefits: 'Poprawia owal twarzy, stymuluje produkcję kolagenu i elastyny, redukuje napięcia przy bruksizmie i bólach głowy.',
         forWhom: 'Dla każdego, kto szuka naturalnego efektu odmłodzenia, rozświetlenia i rozluźnienia mięśni twarzy.',
+        contraindications: 'Choroby skóry twarzy, szyi i dekoltu (opryszczka, aktywny trądzik ropowiczy, łuszczyca w fazie zaostrzenia, rany, podrażnienia), świeże zabiegi medycyny estetycznej (botoks, wypełniacze, nici, lasery, peelingi chemiczne — wymagany bezpieczny odstęp), stany zapalne zębów/dziąseł, gorączka, zaburzenia krzepliwości krwi.',
         tip: 'WAŻNE: Wyłączony z promocji Happy Hours! Klient powinien przyjść bez makijażu.'
       },
       {
@@ -765,6 +875,7 @@
         summary: 'Głęboko relaksujący masaż z wykorzystaniem podgrzanych kamieni bazaltowych układanych i prowadzonych wzdłuż ciała.',
         benefits: 'Ciepło kamieni potęguje działanie przeciwbólowe i rozluźniające, wspiera odporność oraz łagodzi dolegliwości reumatyczne.',
         forWhom: 'Szczególnie polecany w okresie jesienno-zimowym oraz dla osób stale odczuwających chłód i spięcie mięśni.',
+        contraindications: 'Ciąża, choroby krwi, zakrzepica, żylaki i zaburzenia krążenia obwodowego (ciepło może nasilać objawy!), zaburzenia czucia temperatury, choroby skóry i stany zapalne, gorączka, nieuregulowane nadciśnienie i choroby serca, nowotwory.',
         tip: 'Kategoria 3 w voucherach.'
       },
       {
@@ -775,6 +886,7 @@
         summary: 'Zmysłowy rytuał wykonywany ciepłym, roztopionym olejkiem ze specjalnej aromatycznej świecy kosmetycznej.',
         benefits: 'Głęboko odżywia, natłuszcza i wygładza skórę, otulając ciało kojącym ciepłem i zapachem.',
         forWhom: 'Dla osób z przesuszoną skórą, szukających ciepłego, otulającego rytuału relaksacyjnego.',
+        contraindications: 'Alergia lub nadwrażliwość na woski/olejki eteryczne i kompozycje zapachowe, ostre choroby i stany zapalne skóry, rany i oparzenia, gorączka i infekcje, żylaki/zakrzepica (przy intensywniejszym opracowaniu nóg), ciąża zagrożona lub wymagająca konsultacji.',
         tip: 'Kategoria 3 w voucherach. Często wybierany na prezent.'
       },
       {
@@ -785,6 +897,7 @@
         summary: 'Wspólna sesja w jednym gabinecie wykonywana równolegle przez dwoje masażystów. Każda osoba może wybrać inny masaż (tajski, balijski lub pleców, ramion i głowy).',
         benefits: 'Wspólny czas wyciszenia i regeneracji dla par, przyjaciółek, mamy i córki.',
         forWhom: 'Dla par oraz bliskich osób chcących przeżyć rytuał razem w jednym pokoju.',
+        contraindications: 'Obowiązują przeciwwskazania właściwe dla wybranej techniki u każdej z osób (m.in. osteoporoza przy masażu tajskim, choroby skóry, zaburzenia krzepliwości krwi, gorączka, alkohol; w ciąży zabieg wymaga wcześniejszego uzgodnienia techniki i zgody lekarza).',
         tip: 'WAŻNE: Rezerwacja dla dwojga wymaga kontaktu telefonicznego z salonem (nie umawiamy bezpośrednio przez Booksy).'
       }
     ];
@@ -863,7 +976,7 @@
     }
 
     function switchTab(tabName) {
-      const tabs = ['start', 'grafik', 'masaze', 'kosmetyki', 'promocje', 'procedury'];
+      const tabs = ['start', 'grafik', 'masaze', 'kosmetyki', 'promocje', 'procedury', 'zamowienia'];
       tabs.forEach(t => {
         document.getElementById('tab-' + t).classList.add('hidden');
         const btn = document.getElementById('nav-' + t);
@@ -896,8 +1009,12 @@
               <div><strong class="text-spa-espresso">Działanie:</strong> <span class="text-spa-muted">${m.benefits}</span></div>
               <div><strong class="text-spa-espresso">Dla kogo:</strong> <span class="text-spa-muted">${m.forWhom}</span></div>
             </div>
+            <div class="mt-3 p-3 rounded-2xl bg-rose-50/80 border border-rose-200/80 text-xs text-rose-950">
+              <div class="font-bold text-rose-900 mb-0.5">⚠️ Przeciwwskazania:</div>
+              <p class="leading-relaxed">${m.contraindications}</p>
+            </div>
           </div>
-          <div class="mt-4 p-3 rounded-2xl bg-spa-cream border border-spa-latte/80 text-xs text-spa-espresso">
+          <div class="mt-3 p-3 rounded-2xl bg-spa-cream border border-spa-latte/80 text-xs text-spa-espresso">
             <span class="font-semibold text-spa-goldDark">Recepcja:</span> ${m.tip}
           </div>
         </article>
@@ -949,7 +1066,8 @@
         { title: 'Raport okresowy z kasy (15. i 31. dnia)', desc: '2x strzałka w prawo → FISKALNE → OKRESOWY → WEDŁUG DAT → PODSUMOWANIE.', tab: 'procedury', type: 'Kasa fiskalna' },
         { title: '4 białe koperty na koniec miesiąca', desc: '1. Wybieranie, 2. Paragony z NIP-em, 3. Kopia faktury, 4. Anulowane paragony.', tab: 'procedury', type: 'Dokumenty' },
         { title: 'Rozdzielenie vouchera dla dwojga', desc: 'Nie spalamy starego vouchera! Wysyłamy numer do Kamy (pomoctbs@gmail.com).', tab: 'procedury', type: 'Vouchery' },
-        { title: 'Zwroty i ważność voucherów', desc: '0 dni zwrotu stacjonarnie, 14 dni online. Brak przedłużania przeterminowanych.', tab: 'procedury', type: 'Vouchery' }
+        { title: 'Zwroty i ważność voucherów', desc: '0 dni zwrotu stacjonarnie, 14 dni online. Brak przedłużania przeterminowanych.', tab: 'procedury', type: 'Vouchery' },
+        { title: 'Lista produktów do zamówienia dla szefów', desc: 'Wpisz produkt, ilość i pilność (np. na już – kończy się) i wyślij gotową wiadomość.', tab: 'zamowienia', type: 'Zamówienia' }
       ];
 
       input.addEventListener('input', () => {
@@ -966,7 +1084,7 @@
         const matches = [];
 
         MASSAGES_DATA.forEach(m => {
-          if (`${m.name} ${m.summary} ${m.benefits} ${m.forWhom} ${m.tip}`.toLowerCase().includes(q)) {
+          if (`${m.name} ${m.summary} ${m.benefits} ${m.forWhom} ${m.contraindications} ${m.tip}`.toLowerCase().includes(q)) {
             matches.push({ title: m.name, desc: m.summary, tab: 'masaze', type: 'Masaż' });
           }
         });
@@ -1005,6 +1123,143 @@
       document.getElementById('clear-search').classList.add('hidden');
     }
 
+    // ==================== ZAKŁADKA ZAMÓWIENIA DLA SZEFÓW ====================
+    const ORDERS_STORAGE_KEY = 'tbs_poznan_order_list_v1';
+    let orderItems = [];
+
+    const URGENCY_META = {
+      ultra: {
+        label: '🚨 NA JUŻ (ultra ważne – kończy się!)',
+        badgeClass: 'bg-rose-100 text-rose-800 border border-rose-200',
+        msgPrefix: '[NA JUŻ – ULTRA WAŻNE, KOŃCZY SIĘ!]'
+      },
+      pilne: {
+        label: '⚡ Pilne',
+        badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200',
+        msgPrefix: '[PILNE]'
+      },
+      zwykle: {
+        label: '• Zwykłe',
+        badgeClass: 'bg-spa-sand text-spa-cocoa border border-spa-latte',
+        msgPrefix: '[Do zamówienia]'
+      }
+    };
+
+    function loadOrderItems() {
+      try {
+        const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+        orderItems = saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        orderItems = [];
+      }
+    }
+
+    function saveOrderItems() {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orderItems));
+      } catch (e) {}
+    }
+
+    function buildOrderMessage() {
+      if (!orderItems.length) {
+        return 'Cześć, na ten moment nie ma żadnych pozycji na liście do zamówienia.';
+      }
+      const lines = orderItems.map((item, idx) => {
+        const meta = URGENCY_META[item.urgency] || URGENCY_META.zwykle;
+        const qtyPart = item.qty ? ` — ilość: ${item.qty}` : '';
+        return `${idx + 1}. ${item.product}${qtyPart} ${meta.msgPrefix}`;
+      });
+      return `Cześć, lista produktów do zamówienia (Thai Bali Spa Poznań):\n${lines.join('\n')}`;
+    }
+
+    function renderOrderList() {
+      const listEl = document.getElementById('order-items-list');
+      const outputEl = document.getElementById('order-message-output');
+      if (!listEl || !outputEl) return;
+
+      if (!orderItems.length) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-spa-cream/60 border border-dashed border-spa-latte text-xs text-spa-muted text-center">
+            Brak wpisanych produktów. Dodaj pozycję powyżej (np. nazwę produktu, ilość i zaznacz czy na już).
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = orderItems.map((item, idx) => {
+          const meta = URGENCY_META[item.urgency] || URGENCY_META.zwykle;
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-spa-cream border border-spa-latte">
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-bold text-spa-espresso">${idx + 1}. ${item.product}</span>
+                ${item.qty ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-white border border-spa-latte text-spa-cocoa font-medium">Ilość: ${item.qty}</span>` : ''}
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${meta.badgeClass}">${meta.label}</span>
+              </div>
+              <button
+                type="button"
+                onclick="removeOrderItem(${idx})"
+                class="text-xs px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-spa-latte font-medium self-start sm:self-auto transition"
+              >
+                Usuń
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      outputEl.value = buildOrderMessage();
+    }
+
+    function addOrderItem() {
+      const productInput = document.getElementById('order-product');
+      const qtyInput = document.getElementById('order-qty');
+      const urgencySelect = document.getElementById('order-urgency');
+
+      const product = productInput.value.trim();
+      const qty = qtyInput.value.trim();
+      const urgency = urgencySelect.value;
+
+      if (!product) {
+        productInput.focus();
+        showToast('Wpisz najpierw nazwę produktu.');
+        return;
+      }
+
+      orderItems.push({ product, qty, urgency });
+      saveOrderItems();
+      renderOrderList();
+
+      productInput.value = '';
+      qtyInput.value = '';
+      productInput.focus();
+      showToast('Dodano produkt do listy zamówień.');
+    }
+
+    function removeOrderItem(index) {
+      orderItems.splice(index, 1);
+      saveOrderItems();
+      renderOrderList();
+    }
+
+    function clearOrderList() {
+      orderItems = [];
+      saveOrderItems();
+      renderOrderList();
+      showToast('Wyczyszczono listę zamówień.');
+    }
+
+    function copyOrderMessage() {
+      const msg = buildOrderMessage();
+      const textarea = document.getElementById('order-message-output');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      if (textarea) {
+        textarea.focus();
+        textarea.select();
+        try { document.execCommand('copy'); } catch (e) {}
+      }
+      showToast('Skopiowano wiadomość dla szefów — wklej ją na WhatsAppie!');
+    }
+
     // ==================== KALKULATOR ROZDZIELANIA VOUCHERA ====================
     function calculateVoucherSplit() {
       const oldVal = parseFloat(document.getElementById('calc-old-voucher').value) || 0;
@@ -1040,7 +1295,6 @@
       'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
     ];
 
-    // Elastyczne parsowanie godziny: "11" -> 11.0, "11:30" -> 11.5, "11.5" -> 11.5, "11,30" -> 11.5
     function parseHourInput(raw) {
       if (raw === null || raw === undefined) return null;
       const str = String(raw).trim().replace(',', '.');
@@ -1056,7 +1310,6 @@
 
       const num = parseFloat(str);
       if (isNaN(num)) return null;
-      // Jeśli wpisano np. 11.30 jako 30 minut
       const whole = Math.floor(num);
       const frac = num - whole;
       if (Math.abs(frac - 0.3) < 0.001) {
@@ -1094,9 +1347,7 @@
     function saveMonthData(year, month, data) {
       try {
         localStorage.setItem(getScheduleStorageKey(year, month), JSON.stringify(data));
-      } catch (e) {
-        // Ignoruj błędy limitu pamięci
-      }
+      } catch (e) {}
     }
 
     function renderSchedule() {
@@ -1124,7 +1375,7 @@
         const dayName = POLISH_DAYS[dayOfWeekIdx];
 
         const isWeekend = dayOfWeekIdx === 0 || dayOfWeekIdx === 6;
-        const isPromoDay = dayOfWeekIdx === 2 || dayOfWeekIdx === 5; // Wtorek lub Piątek
+        const isPromoDay = dayOfWeekIdx === 2 || dayOfWeekIdx === 5;
 
         let rowBg = 'bg-white hover:bg-spa-cream/70';
         let badgeHtml = '';
@@ -1347,6 +1598,8 @@
       renderMassages('all');
       renderCosmetics();
       setupGlobalSearch();
+      loadOrderItems();
+      renderOrderList();
 
       // Notatnik recepcji
       const notesEl = document.getElementById('reception-notes');
